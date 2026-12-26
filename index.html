@@ -23,8 +23,9 @@
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+1E00-1E9F,U+20A0-20AB}
 </style>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15181a);--ink:light-dark(#14181a,#eceff0);--mut:light-dark(#566066,#a3adb2);--line:light-dark(#d5dadc,#363d41);--pan:light-dark(#eef0f0,#20262a);--y:light-dark(#ffd500,#f2c800);--k:#14181a;--blue:light-dark(#0a5fae,#6cb8f5);--ok:light-dark(#17703a,#6fd091);--okb:light-dark(#dff3e5,#17351f);--bad:light-dark(#b3261e,#ff9086);--badb:light-dark(#fbe3e0,#42201d);--h:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#14181a;--mut:#566066;--line:#d5dadc;--pan:#eef0f0;--y:#ffd500;--k:#14181a;--blue:#0a5fae;--ok:#17703a;--okb:#dff3e5;--bad:#b3261e;--badb:#fbe3e0;--sel:#e6eff7;--h:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#15181a;--ink:#eceff0;--mut:#a3adb2;--line:#363d41;--pan:#20262a;--y:#f2c800;--blue:#6cb8f5;--ok:#6fd091;--okb:#17351f;--bad:#ff9086;--badb:#42201d;--sel:#1b2b38}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#15181a;--ink:#eceff0;--mut:#a3adb2;--line:#363d41;--pan:#20262a;--y:#f2c800;--blue:#6cb8f5;--ok:#6fd091;--okb:#17351f;--bad:#ff9086;--badb:#42201d;--sel:#1b2b38}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
@@ -49,6 +50,7 @@ h1,h2,h3{font-family:var(--h);line-height:1.08;margin:0}h2{font-size:28px}
 .fire{display:grid;gap:0;align-content:space-around}
 .fir{height:74px;display:grid;align-content:center;gap:7px}
 .fir span{display:flex;justify-content:space-between;gap:8px;font-weight:600;padding-right:14px;line-height:1.2}
+.fir span b:last-child{white-space:nowrap}@media(max-width:350px){.fir span{font-size:14px;padding-right:8px;letter-spacing:-.2px}}
 .fir i{display:block;height:16px;position:relative;background:linear-gradient(#14181a40,#14181a40) 0 50%/100% 2px no-repeat}
 .fir u{position:absolute;left:0;top:0;height:16px;min-width:8px;background:var(--c);border-radius:0 3px 3px 0;transition:width .5s}
 .fir u::after{content:"";position:absolute;left:100%;top:4px;width:13px;height:8px;background:#b8622c;border-radius:0 4px 4px 0}
@@ -73,6 +75,8 @@ h1,h2,h3{font-family:var(--h);line-height:1.08;margin:0}h2{font-size:28px}
  <label class="grd" for="grad">Gradul la care dai examen<select id="grad"><option value="0">Gradul I</option><option value="1">Gradul II</option><option value="2">Gradul III A sau IV A</option><option value="3">Gradul III B sau IV B</option></select></label></div>
  <div class="pan"><div class="fire" id="fire"></div><div class="bor" id="bor" aria-hidden="true"><b>L1</b><b>L2</b><b>L3</b></div></div>
 </div></header>
+<style>.cump{background:var(--pan)}.cump .in{padding-top:20px;padding-bottom:14px;display:grid;gap:8px}.cump p{margin:0;max-width:64ch}.cump .b{max-width:420px}.msg{color:var(--bad);font-weight:600}</style>
+<aside class="cump" id="cump" hidden><div class="in"><p><b id="ram"></b></p><p>Deblochezi toate cele <span data-tot></span> de întrebări, la toate gradele, cu o singură plată. Fără abonament și fără reclame.</p><button class="b p" data-buy></button><button class="lk" data-am>Am plătit deja</button><p class="msg" data-msg aria-live="polite" hidden></p></div></aside>
 <style>.grat{background:var(--pan)}.grat .in{padding-top:18px;padding-bottom:18px;display:grid;gap:4px}.grat p{margin:0;max-width:72ch}.grat a{color:var(--blue)}</style>
 <aside class="grat"><div class="in"><p><b>Aici ai 100 din cele 942 de întrebări, la toate gradele.</b> Aplicația completă, pentru Android, este în pregătire. Vrei s-o testezi? Scrie la <a href="mailto:kooxvni@gmail.com?subject=Vreau%20s%C4%83%20testez%20grilele%20pentru%20electricieni">kooxvni@gmail.com</a>.</p></div></aside>
 <div class="in cor">
@@ -97,6 +101,14 @@ h1,h2,h3{font-family:var(--h);line-height:1.08;margin:0}h2{font-size:28px}
 </div></footer>
 </main>
 
+<main id="blocat" hidden>
+<style>#blocat .in{max-width:620px;display:grid;gap:14px;padding-bottom:40px}#blocat h1{font-size:40px;margin-top:4px}#blocat p{margin:0}#blocat .top{margin-bottom:26px;padding:34px 0}#blocat .top .in{padding-bottom:0}#blocat ul{margin:0;padding-left:20px}</style>
+<header class="top"><div class="in"><h1>Ai terminat întrebările gratuite</h1><p id="bil"></p></div></header>
+<div class="in"><p>Ca să continui, deblochează versiunea completă:</p><ul><li>toate cele <span data-tot></span> de întrebări, cu răspuns și explicație</li><li>toate gradele: I, II, III și IV</li><li>simulări fără întrebări repetate, până le vezi pe toate</li></ul>
+<p>Plătești o singură dată, prin Google Play. Progresul de până acum se păstrează.</p><button class="b p" data-buy></button><button class="lk" data-am>Am plătit deja</button><p class="msg" data-msg aria-live="polite" hidden></p>
+<p class="mut">Aplicație neoficială, fără legătură cu ANRE. Nu garantează că iei examenul. Întrebări? Scrie la kooxvni@gmail.com.</p></div>
+</main>
+
 <main id="grila" hidden>
 <style>
 .bara{position:sticky;top:0;z-index:3;background:var(--y);color:var(--k)}.bara .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px}
@@ -107,7 +119,7 @@ h1,h2,h3{font-family:var(--h);line-height:1.08;margin:0}h2{font-size:28px}
 svg{fill:none;stroke:currentColor;stroke-width:2;width:100%;max-width:400px;max-height:290px;height:auto}svg text{fill:currentColor;stroke:none;font-family:Barlow,Arial,sans-serif;font-weight:600}svg .f{fill:currentColor}
 .var{display:grid;gap:10px}.var button{display:grid;grid-template-columns:28px 1fr;gap:6px;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:14px;line-height:1.4}
 .var button:disabled{cursor:default;opacity:1;color:inherit}.var b{color:var(--mut)}.var .fig{margin:6px 0 0;padding:8px}.var svg{max-width:240px}
-.var .ales{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg))}.var .bun{border-color:var(--ok);background:var(--okb)}.var .rau{border-color:var(--bad);background:var(--badb)}
+.var .ales{border-color:var(--blue);background:var(--sel)}.var .bun{border-color:var(--ok);background:var(--okb)}.var .rau{border-color:var(--bad);background:var(--badb)}
 .expl{margin:18px 0 0;padding:14px 16px;background:var(--pan);border-radius:8px}.expl p{margin:0}.expl .v{font-weight:700;margin-bottom:4px}.v.o{color:var(--ok)}.v.r{color:var(--bad)}.expl small{color:var(--mut);display:block;margin-top:6px;font-size:15px}
 .jos{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);margin-top:24px;padding:12px 0}.jos .in{display:flex;gap:10px}.jos .b{flex:1}.jos #inapoi{flex:0 0 92px}
 </style>
@@ -136,25 +148,33 @@ svg{fill:none;stroke:currentColor;stroke-width:2;width:100%;max-width:400px;max-
 const D=JSON.parse(document.getElementById('date').textContent),Q=D.q,BY={};Q.forEach(q=>BY[q.id]=q);
 const $=i=>document.getElementById(i),CAP=['Electrotehnică','Legislație','Norme tehnice'],CUL=['#7a3f17','#14181a','#737c82'],SRC=['Temeiul a fost citit în act.','Răspuns confirmat de un ghid sau de o grilă publicată.','Răspuns din electrotehnică: calcul, fizică sau citirea schemei.'];
 const N=25,TRECE=18,MIN=60,KEY='electrician-progres-v1',LOT=20;
+// Versiunea din magazin: 100 de întrebări gratuite, apoi se blochează până la plată. În browser nu există plată.
+const AP=window.AndroidApp,GR=new Set(D.l||[]),LIM=100;let PL={full:!AP};
+const citPl=()=>{if(AP)try{PL=JSON.parse(AP.billState())}catch(e){}},plin=()=>!AP||!!PL.full;citPl();
+let fol=new Set();if(AP)try{fol=new Set(JSON.parse(AP.freeUsed()))}catch(e){}
+const consuma=ids=>{if(plin())return;const n=fol.size;ids.forEach(i=>fol.add(i));if(fol.size!=n)AP.setFreeUsed(JSON.stringify([...fol]))};
+const treaz=da=>{if(AP)try{AP.keepScreenOn(da)}catch(e){}};
 const h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // p[id]=[ultimul raspuns bun?, de cate ori greșit]; r=citite; vz[grad]=văzute la simulări în tura curentă
 let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 st=Object.assign({g:null,p:{},r:{},vz:{},tura:{},ist:[],mod:'i',data:'',ex:null},st);
 const scrie=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const amesteca=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const G=()=>st.g==null?1:st.g,ale=()=>Q.filter(q=>q.g[G()]=='1'),stie=q=>st.p[q.id]&&st.p[q.id][0]==1,gresit=q=>st.p[q.id]&&st.p[q.id][0]==0;
+const G=()=>st.g==null?1:st.g,ale=()=>Q.filter(q=>q.g[G()]=='1'&&(plin()||GR.has(q.id))),totGrad=()=>Q.filter(q=>q.g[G()]=='1').length,stie=q=>st.p[q.id]&&st.p[q.id][0]==1,gresit=q=>st.p[q.id]&&st.p[q.id][0]==0;
 const plural=(n,u,m)=>n==1?'o '+u:n+(n%100>=20||(n%100==0&&n)?' de ':' ')+m;
 const numeG=()=>$('grad').options[G()].text;
 let S=null,ceas=null;
 
-function arata(id){for(const x of['acasa','grila','lista'])$(x).hidden=x!=id;scrollTo(0,0)}
+function arata(id){for(const x of['acasa','grila','lista','blocat'])$(x).hidden=x!=id;scrollTo(0,0)}
 function intreaba(t,p,da,nu,f){$('dT').textContent=t;$('dP').textContent=p;$('dD').textContent=da;$('dN').textContent=nu;$('dlg').hidden=false;$('dD').onclick=()=>{$('dlg').hidden=true;f()};$('dN').onclick=()=>$('dlg').hidden=true;$('dN').focus()}
 addEventListener('keydown',e=>{if(e.key=='Escape')$('dlg').hidden=true});
 
 function acasa(){
-  clearInterval(ceas);S=null;verificaTimp();
+  clearInterval(ceas);S=null;treaz(false);verificaTimp();citPl();plata();
+  if(!plin()&&fol.size>=LIM){const k=[...fol].filter(i=>st.p[i]&&st.p[i][0]==1).length;$('bil').textContent=`Ai trecut prin ${fol.size} de întrebări${k?' și știi '+k+' dintre ele':''}.`;arata('blocat');return}
   const T=ale();$('grad').value=G();
   $('sub').textContent='Versiunea gratuită: '+T.length+' din cele '+[425, 579, 838, 728][G()]+' de întrebări de la gradul ales';
+  if(!plin()){$('sub').textContent='Versiunea gratuită: '+T.length+' din cele '+totGrad()+' de întrebări de la gradul ales';const m=LIM-fol.size;$('ram').textContent=fol.size?'Mai ai '+plural(m,'întrebare gratuită','întrebări gratuite')+'.':'Ai '+LIM+' de întrebări gratuite.'}
   const nr=CAP.map((c,i)=>{const a=T.filter(q=>q.c==i);return{a,s:a.filter(stie).length}});
   $('fire').innerHTML=nr.map((x,i)=>`<div class="fir" style="--c:${CUL[i]}"><span><b>${CAP[i]}</b><b>știi ${x.s} din ${x.a.length}</b></span><i><u style="width:calc(${x.s/x.a.length*100}% - ${x.s==x.a.length?0:13*x.s/x.a.length}px)"></u></i></div>`).join('');
   [...$('bor').children].forEach((b,i)=>b.classList.toggle('gata',nr[i].s==nr[i].a.length));
@@ -169,6 +189,14 @@ function acasa(){
   $('zile').textContent=z==null?'':z<0?'A trecut.':z==0?'Azi. Succes!':`Mai ai ${plural(z,'zi','zile')}: cam ${Math.ceil(ne/z)} pe zi ca să le știi pe toate.`;
   arata('acasa');
 }
+function plata(){$('cump').hidden=plin();document.querySelectorAll('[data-buy]').forEach(b=>{b.disabled=!!PL.pending;b.textContent=PL.pending?'Plata e în așteptare la Google':'Deblochează tot'+(PL.price?' ('+PL.price+')':'')})}
+document.querySelectorAll('[data-tot]').forEach(x=>x.textContent=Q.length);
+const mesaj=t=>document.querySelectorAll('[data-msg]').forEach(p=>{p.hidden=!t;p.textContent=t||''});
+document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{mesaj('');AP.buy()});document.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{mesaj('');AP.restore()});
+// Le cheamă aplicația Android: starea plății, mesajele de la Google și butonul Înapoi al telefonului
+window.__bill=()=>{citPl();mesaj('');plata();if(!$('acasa').hidden||!$('blocat').hidden)acasa()};
+window.__billMsg=mesaj;
+window.__appBack=()=>{if(!$('dlg').hidden){$('dlg').hidden=true;return true}if(!$('grila').hidden||!$('lista').hidden){acasa();return true}return false};
 const cat=end=>{const r=Math.max(0,Math.round((end-Date.now())/1000));return Math.floor(r/60)+':'+String(r%60).padStart(2,'0')};
 $('grad').onchange=e=>{const v=+e.target.value;if(st.ex&&v!=G()){e.target.value=G();intreaba('Ai o simulare începută','Dacă schimbi gradul, simularea se pierde.','Schimbă gradul','Rămân la '+numeG(),()=>{anuleaza();st.g=v;scrie();acasa()});return}st.g=v;scrie();acasa()};
 $('mI').onclick=()=>{st.mod='i';scrie();acasa()};$('mT').onclick=()=>{st.mod='t';scrie();acasa()};
@@ -187,14 +215,14 @@ function alege(){
   L.forEach(q=>vz[q.id]=1);return amesteca(L);
 }
 $('simu').onclick=()=>{if(!st.ex){st.ex={ids:alege().map(q=>q.id),r:Array(N).fill(null),end:Date.now()+MIN*6e4,i:0};scrie()}
-  S={m:'s',L:st.ex.ids.map(i=>BY[i]),i:st.ex.i};ceas=setInterval(bate,1000);deseneaza();arata('grila')};
+  S={m:'s',L:st.ex.ids.map(i=>BY[i]),i:st.ex.i};ceas=setInterval(bate,1000);treaz(true);deseneaza();arata('grila')};
 function anuleaza(){if(!st.ex)return;const vz=st.vz[G()]||{};st.ex.ids.forEach(i=>delete vz[i]);st.ex=null;scrie()}
 $('renunt').onclick=()=>intreaba('Renunți la simulare?','Rezultatul nu se salvează, iar întrebările revin ca nevăzute.','Renunță','Păstreaz-o',()=>{anuleaza();acasa()});
 function verificaTimp(){if(st.ex&&Date.now()>=st.ex.end){const e=st.ex;if(e.r.every(x=>x===null))anuleaza();else noteaza()}}
 function bate(){if(!S||S.m!='s')return;if(Date.now()>=st.ex.end){preda();return}$('ceas').textContent=cat(st.ex.end)}
 function retine(q,ok){const v=st.p[q.id]||[0,0];st.p[q.id]=[ok?1:0,v[1]+(ok?0:1)]}
 function noteaza(){const e=st.ex,L=e.ids.map(i=>BY[i]).filter(Boolean);let s=0;L.forEach((q,k)=>{const ok=e.r[k]===q.a;retine(q,ok);if(ok)s++});
-  const x={t:Math.min(Date.now(),e.end),g:G(),s,q:e.ids.map((i,k)=>[i,e.r[k]])};st.ist.push(x);st.ist=st.ist.slice(-60);st.ex=null;scrie();return x}
+  consuma(e.ids);const x={t:Math.min(Date.now(),e.end),g:G(),s,q:e.ids.map((i,k)=>[i,e.r[k]])};st.ist.push(x);st.ist=st.ist.slice(-60);st.ex=null;scrie();return x}
 function preda(){clearInterval(ceas);$('dlg').hidden=true;S=null;rezultat(noteaza())}
 
 function porneste(L,m){S={m,L,i:0,b:0,g:[]};deseneaza();arata('grila')}
@@ -206,7 +234,7 @@ function deseneaza(){
   $('fig').innerHTML=q.f?`<div class="fig">${D.f[q.f]}</div>`:'';$('enu').textContent=q.q;
   $('vari').innerHTML=q.o.map((o,k)=>`<button data-k="${k}"><b>${'abc'[k]})</b><span>${h(o)}${q.of?`<span class="fig">${q.of[k]}</span>`:''}</span></button>`).join('');
   $('expl').hidden=true;$('inapoi').hidden=!s||!S.i;
-  if(s)butoane();else if(S.m=='i'){st.r[q.id]=1;scrie();lamureste(q,q.a,true);$('urm').textContent=S.i+1<S.L.length?'Am reținut, mai departe':'Testează-mă pe ele';$('urm').disabled=false}
+  if(s)butoane();else if(S.m=='i'){st.r[q.id]=1;scrie();consuma([q.id]);lamureste(q,q.a,true);$('urm').textContent=S.i+1<S.L.length?'Am reținut, mai departe':'Testează-mă pe ele';$('urm').disabled=false}
   else{$('urm').textContent='Alege un răspuns';$('urm').disabled=true}
 }
 function butoane(){const r=st.ex.r;[...$('vari').children].forEach((b,k)=>b.classList.toggle('ales',k===r[S.i]));$('urm').disabled=false;
@@ -216,7 +244,7 @@ function lamureste(q,k,citit){[...$('vari').children].forEach((b,j)=>{b.disabled
   const ok=k==q.a;$('expl').hidden=false;$('expl').innerHTML=`<p class="v ${ok?'o':'r'}">${citit?'Răspuns corect: '+'abc'[q.a]:ok?'Corect':'Greșit. Corect este '+'abc'[q.a]}</p><p>${h(q.t)}.</p><small>${SRC[q.s]}</small>`}
 $('vari').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=+b.dataset.k,q=S.L[S.i];
   if(S.m=='s'){st.ex.r[S.i]=k;scrie();butoane();return}
-  const ok=k==q.a;retine(q,ok);scrie();ok?S.b++:S.g.push([q.id,k]);lamureste(q,k);$('urm').disabled=false;$('urm').textContent=S.i+1<S.L.length?'Următoarea':'Vezi rezultatul'};
+  const ok=k==q.a;retine(q,ok);scrie();consuma([q.id]);ok?S.b++:S.g.push([q.id,k]);lamureste(q,k);$('urm').disabled=false;$('urm').textContent=S.i+1<S.L.length?'Următoarea':'Vezi rezultatul'};
 $('urm').onclick=()=>{
   if(S.m=='s'){if(S.i<N-1){S.i++;st.ex.i=S.i;scrie();deseneaza();scrollTo(0,0);return}
     const gol=st.ex.r.map((x,i)=>x===null?i:-1).filter(i=>i>=0);
@@ -236,9 +264,9 @@ $('ist').onclick=()=>{const I=st.ist.map((x,i)=>[x,i]).reverse(),W=ale().filter(
   $('cont').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>rezultat(st.ist[b.dataset.i]))};
 const simplu=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 $('cauta').onclick=()=>{pagina(`<h1>Caută</h1><label for="cau" class="mut">Un cuvânt sau codul întrebării. Merge și fără diacritice.</label><input id="cau" type="search" autocomplete="off"><p class="mut" id="cate" style="margin-top:12px" aria-live="polite"></p><ul class="rez" id="gasite"></ul>`);
-  const T=ale().map(q=>[q,simplu(q.id+' '+q.q+' '+q.o.join(' '))]);
+  const T=Q.filter(q=>q.g[G()]=='1').map(q=>[q,simplu(q.id+' '+q.q+' '+q.o.join(' '))]);
   $('cau').oninput=e=>{const w=simplu(e.target.value).split(/\s+/).filter(Boolean);if(simplu(e.target.value).trim().length<2){$('gasite').innerHTML='';$('cate').textContent='';return}
-    const R=T.filter(x=>w.every(k=>x[1].includes(k)));$('cate').textContent=R.length?plural(R.length,'întrebare','întrebări')+(R.length>40?', primele 40 mai jos':''):'Nu am găsit nimic la gradul ales.';$('gasite').innerHTML=R.slice(0,40).map(x=>rand(x[0])).join('')};$('cau').focus()};
+    const A=T.filter(x=>w.every(k=>x[1].includes(k))),R=A.filter(x=>plin()||GR.has(x[0].id)),B=A.length-R.length;$('cate').textContent=(R.length?plural(R.length,'întrebare','întrebări')+(R.length>40?', primele 40 mai jos':''):B?'Nimic în partea gratuită':'Nu am găsit nimic la gradul ales')+(B?`. Încă ${B} în versiunea completă`:'')+'.';$('gasite').innerHTML=R.slice(0,40).map(x=>rand(x[0])).join('')};$('cau').focus()};
 $('sterge').onclick=()=>intreaba('Ștergi tot progresul?','Se șterg răspunsurile, istoricul și simularea începută, la toate gradele.','Șterge','Păstrează',()=>{const g=st.g;st={g,p:{},r:{},vz:{},tura:{},ist:[],mod:'i',data:'',ex:null};scrie();acasa()});
 acasa();
 }
