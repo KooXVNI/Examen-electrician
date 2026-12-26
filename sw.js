@@ -1,5 +1,5 @@
 // Funcționare fără internet. La o versiune nouă, schimbă numărul de mai jos.
-const PREFIX = 'electrician-', CACHE = PREFIX + 'v3';
+const PREFIX = 'electrician-', CACHE = PREFIX + 'v4';
 const FISIERE = ["./", "index.html", "privacy.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-normal.woff2", "fonts/barlow-condensed-latin-ext-600-normal.woff2", "fonts/barlow-condensed-latin-ext-700-normal.woff2", "fonts/barlow-latin-400-normal.woff2", "fonts/barlow-latin-500-normal.woff2", "fonts/barlow-latin-600-normal.woff2", "fonts/barlow-latin-700-normal.woff2", "fonts/barlow-latin-ext-400-normal.woff2", "fonts/barlow-latin-ext-500-normal.woff2", "fonts/barlow-latin-ext-600-normal.woff2", "fonts/barlow-latin-ext-700-normal.woff2"];
 
 self.addEventListener('install', e => {
